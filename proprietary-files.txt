@@ -3,13 +3,13 @@
 # Adapted to the real A52 5G (a52xq) hardware from an A526BXXSCGYC1 vendor dump
 
 # ACDB
-vendor/etc/audconf/OPEN/Bluetooth_cal.acdb
-vendor/etc/audconf/OPEN/General_cal.acdb
-vendor/etc/audconf/OPEN/Global_cal.acdb
-vendor/etc/audconf/OPEN/Handset_cal.acdb
-vendor/etc/audconf/OPEN/Hdmi_cal.acdb
-vendor/etc/audconf/OPEN/Headset_cal.acdb
-vendor/etc/audconf/OPEN/Speaker_cal.acdb
+vendor/etc/audconf/ODM/Bluetooth_cal.acdb:vendor/etc/audconf/OPEN/Bluetooth_cal.acdb
+vendor/etc/audconf/ODM/General_cal.acdb:vendor/etc/audconf/OPEN/General_cal.acdb
+vendor/etc/audconf/ODM/Global_cal.acdb:vendor/etc/audconf/OPEN/Global_cal.acdb
+vendor/etc/audconf/ODM/Handset_cal.acdb:vendor/etc/audconf/OPEN/Handset_cal.acdb
+vendor/etc/audconf/ODM/Hdmi_cal.acdb:vendor/etc/audconf/OPEN/Hdmi_cal.acdb
+vendor/etc/audconf/ODM/Headset_cal.acdb:vendor/etc/audconf/OPEN/Headset_cal.acdb
+vendor/etc/audconf/ODM/Speaker_cal.acdb:vendor/etc/audconf/OPEN/Speaker_cal.acdb
 vendor/etc/audconf/OPEN/workspaceFile.qwsp
 
 # Audio
