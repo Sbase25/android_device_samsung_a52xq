@@ -1,0 +1,11 @@
+//
+// Copyright (C) The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "init.a52xq.rc",
+    src: "init.a52xq.rc",
+    sub_dir: "init/hw",
+    soc_specific: true,
+}
