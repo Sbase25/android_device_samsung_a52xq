@@ -5,3 +5,4 @@ persist.sys.fuse.passthrough.enable=true
 ro.vendor.fingerprint.type=udfps_optical
 ro.vendor.fingerprint.sensor_location=540|2137|119
 ro.vendor.fingerprint.request_touch_event=true
+ro.vendor.fingerprint.mask_brightness_path=/sys/class/lcd/panel/actual_mask_brightness
