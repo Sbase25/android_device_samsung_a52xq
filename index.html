@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LineageOS 24.0 for the Galaxy A52 5G (a52xq) · Unofficial</title>
+<meta name="description" content="Unofficial LineageOS 24.0 (Android 17) for the Samsung Galaxy A52 5G (SM-A526B, a52xq) on the 4.19 Overgrowth kernel. Downloads, install steps, what works and known bugs.">
+<meta name="theme-color" content="#06100d">
+<meta property="og:title" content="LineageOS 24.0 for the Galaxy A52 5G">
+<meta property="og:description" content="Unofficial Android 17 build for the SM-A526B (a52xq), Overgrowth kernel.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2306100d'/%3E%3Ctext x='32' y='46' font-family='Arial' font-weight='700' font-size='38' text-anchor='middle' fill='%2300e69a'%3E17%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">LineageOS 24 <span>a52xq</span></a>
+    <ul>
+      <li><a href="#status">Status</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#download">Download</a></li>
+      <li><a href="#sources">Source code</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="big" aria-hidden="true">17</div>
+  <div class="wrap">
+    <div>
+      <h1>LineageOS <em>24.0</em></h1>
+      <p class="dev">An unofficial <b>Android 17</b> build for the Samsung <span class="nw">Galaxy A52 5G</span>, on the Overgrowth kernel.</p>
+      <div class="cta">
+        <a class="btn primary" id="hero-dl" href="https://github.com/Sbase25/android_device_samsung_a52xq/releases/tag/LOS24-beta2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span id="hero-dl-text">Download Beta 2</span>
+        </a>
+        <a class="btn" href="#install">How to install</a>
+      </div>
+    </div>
+    <dl class="specs">
+      <dt>Status</dt><dd><span class="beta" id="hero-status">Beta 2</span></dd>
+      <dt>Released</dt><dd id="hero-date">2026-12-11</dd>
+      <dt>Device</dt><dd>SM-A526B · a52xq</dd>
+      <dt>Chipset</dt><dd>Snapdragon 750G (SM7225)</dd>
+      <dt>Kernel</dt><dd>Linux 4.19 Overgrowth</dd>
+      <dt>Security patch</dt><dd>2026-12-01</dd>
+      <dt>SELinux</dt><dd>Enforcing</dd>
+      <dt>Updates</dt><dd>OTA, in Settings › System › Updater</dd>
+    </dl>
+  </div>
+</header>
+
+<section id="status">
+  <div class="wrap">
+    <h2>What works</h2>
+    <p class="lead">Tested on an SM-A526B with a Vodafone NL SIM. Calls, SMS, mobile data and VoLTE all work, so it is usable as a daily phone. Check the known bugs before you flash.</p>
+    <div class="two">
+      <div>
+        <h3>Working</h3>
+        <ul class="works">
+          <li>Calls, SMS, mobile data</li>
+          <li>VoLTE and Wi-Fi calling</li>
+          <li>Wi-Fi 2.4 / 5 GHz, hotspot</li>
+          <li>Bluetooth, audio and calls</li>
+          <li>GPS and NFC</li>
+          <li>Display, touch, 120 Hz</li>
+          <li>Always-on display</li>
+          <li>Fingerprint on lock screen and AOD</li>
+          <li>Stereo speakers, mic, headphone jack</li>
+          <li>All four cameras, 4K30 video</li>
+          <li>Hardware video decode and encode</li>
+          <li>25 W fast charging, charging control</li>
+          <li>OTA updates</li>
+          <li>PIN, pattern, keymaster</li>
+          <li>File-based encryption</li>
+          <li>SD card, MTP, USB OTG</li>
+          <li>Casting</li>
+          <li>GApps (MindTheGapps)</li>
+          <li>Root with Magisk</li>
+          <li>ADB</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Known bugs</h3>
+        <ul class="bugs">
+          <li><span class="sev open">Open</span><div><b>Fingerprint inside apps</b><span>The prompt in Play Store and banking apps fails with "bad quality". Use your PIN there. Fix planned for Beta 3.</span></div></li>
+          <li><span class="sev open">Open</span><div><b>No power-off alarm</b><span>Alarms don't ring while the phone is off. They work when it's on or in AOD.</span></div></li>
+          <li><span class="sev minor">Minor</span><div><b>First scan on AOD</b><span>The first fingerprint scan on the dim AOD sometimes misses. Press again.</span></div></li>
+          <li><span class="sev minor">Minor</span><div><b>GPS service restart</b><span>On some boots the Qualcomm location service crashes once and restarts within a second. GPS works after that.</span></div></li>
+          <li><span class="sev minor">Minor</span><div><b>Charging label</b><span>Fast charging works, but the lock screen says "Charging" instead of "Charging rapidly".</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Install</h2>
+    <p class="lead">Unlocking and flashing voids your warranty and trips Knox. Back up your data first.</p>
+
+    <div class="tabs" role="tablist" aria-label="Install type">
+      <button role="tab" id="t-clean" aria-controls="p-clean" aria-selected="true">Clean install</button>
+      <button role="tab" id="t-ota" aria-controls="p-ota" aria-selected="false" tabindex="-1">Update with OTA</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-clean" aria-labelledby="t-clean">
+      <ol class="steps">
+        <li><h3>Back up</h3><p>This wipes internal storage. The SD card is left alone.</p></li>
+        <li><h3>Flash LineageOS Recovery</h3><p>Put the phone in download mode and flash <code>recovery.img</code> with the <a href="https://download.lineageos.org/flash/odin">LineageOS web flasher (Odin)</a> in Chrome or Edge. Or use TWRP: Install › Install Image › Recovery. Then boot into recovery.</p></li>
+        <li><h3>Format data</h3><p>Factory reset › Format data / factory reset. Stock data is encrypted, so this step is required.</p></li>
+        <li><h3>Sideload the ROM</h3><p>Apply update › Apply from ADB, then flash the zip with the <a href="https://download.lineageos.org/flash/adb">LineageOS web flasher (ADB)</a>, or run:</p><pre><code class="dl-cmd">adb sideload lineage-24.0-a52xq-beta2.zip</code></pre></li>
+        <li><h3>GApps, if you want them</h3><p>Apply from ADB again and sideload MindTheGapps 17.0.0 arm64. Answer Yes to "Signature verification failed".</p><pre><code>adb sideload MindTheGapps-17.0.0-arm64-20261127_104311.zip</code></pre></li>
+        <li><h3>Reboot</h3><p>Reboot to system. The first boot takes a few minutes.</p></li>
+      </ol>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-ota" aria-labelledby="t-ota" hidden>
+      <ol class="steps">
+        <li><h3>Open the updater</h3><p>Settings › System › Updater. New builds show up there on their own.</p></li>
+        <li><h3>Download and install</h3><p>Tap Download, then Install. The phone reboots into recovery and back. GApps are kept.</p></li>
+        <li><h3>Rooted?</h3><p>Patch the new <code>boot.img</code> with Magisk again.</p></li>
+      </ol>
+      <p class="note info">OTA needs LineageOS Recovery.</p>
+    </div>
+
+
+    <dl class="req">
+      <div><dt>Phone</dt><dd>SM-A526B (a52xq) with an unlocked bootloader. Other A52 models won't work.</dd></div>
+      <div><dt>Firmware</dt><dd>Stock Android 14, A526BXXSCGYC1 or newer, flashed first.</dd></div>
+      <div><dt>Recovery</dt><dd>LineageOS Recovery, included in each release as <code>recovery.img</code>.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2 id="dl-title">LineageOS 24.0 a52xq Beta 2</h2>
+    <p class="lead">Files are on GitHub Releases. Check the SHA-256 before you flash.</p>
+    <ul class="files" id="dl-files">
+      <li>
+        <span class="name">lineage-24.0-a52xq-beta2.zip<span class="kind">ROM</span></span>
+        <span class="sha">SHA-256 c28d8e6b2373ed7a8ebff89c17cde74089cfb1028c2905334799def8071d2cb7</span>
+        <a class="btn primary" href="https://github.com/Sbase25/android_device_samsung_a52xq/releases/download/LOS24-beta2/lineage-24.0-a52xq-beta2.zip">Download</a>
+      </li>
+      <li>
+        <span class="name">recovery.img<span class="kind">LineageOS Recovery</span></span>
+        <span class="sha">SHA-256 01a30519c1f073f5cf467a876c1e9f2778a3a192aa4531867724cdcfc5509736</span>
+        <a class="btn" href="https://github.com/Sbase25/android_device_samsung_a52xq/releases/download/LOS24-beta2/recovery.img">Download</a>
+      </li>
+    </ul>
+    <p class="older">Questions and bug reports go in the <a href="https://xdaforums.com/t/rom-unofficial-17-a52xq-lineageos-24-0-for-galaxy-a52-5g-sm-a526b-overgrowth-kernel-beta.4812129/">XDA thread</a>.</p>
+  </div>
+</section>
+
+
+<section id="sources">
+  <div class="wrap">
+    <h2>Source code</h2>
+    <p class="lead">Built from these repositories, branch <code>lineage-24.0</code>.</p>
+    <ul class="srcs">
+      <li><span>Device tree</span><a href="https://github.com/Sbase25/android_device_samsung_a52xq/tree/lineage-24.0">Sbase25/android_device_samsung_a52xq</a></li>
+      <li><span>Common tree</span><a href="https://github.com/Sbase25/android_device_samsung_sm7225-common/tree/lineage-24.0">Sbase25/android_device_samsung_sm7225-common</a></li>
+      <li><span>Kernel</span><a href="https://github.com/Sbase25/android_kernel_samsung_sm7225/tree/lineage-24.0">Sbase25/android_kernel_samsung_sm7225</a></li>
+      <li><span>LineageOS</span><a href="https://github.com/LineageOS">github.com/LineageOS</a></li>
+    </ul>
+    <p class="credits">Thanks to the LineageOS team, Blitzhagen and ata-kaner for the Overgrowth kernel, and the people who maintained the earlier sm7225 and a52xq device trees.</p>
+    <p class="credits">Found a bug? Post the build number, what you did, what happened, and a logcat (<code>adb logcat -b all -d &gt; logcat.txt</code>) in the XDA thread.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Flash at your own risk. I'm not responsible for bricked phones, lost data or anything else that happens to your device.</p>
+    <p>Unofficial build, not affiliated with LineageOS or Samsung.<br>LineageOS is a trademark of LineageOS LLC.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const pick = (t) => tabs.forEach((x) => {
+    const on = x === t;
+    x.setAttribute('aria-selected', on);
+    x.tabIndex = on ? 0 : -1;
+    document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+  });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(t));
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      const n = tabs[(i + d + tabs.length) % tabs.length];
+      pick(n); n.focus();
+    });
+  });
+})();
+
+document.querySelectorAll('pre').forEach((pre) => {
+  const code = pre.querySelector('code');
+  const b = document.createElement('button');
+  b.className = 'copy'; b.type = 'button'; b.textContent = 'Copy';
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(code.textContent); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Copy failed'; }
+    setTimeout(() => (b.textContent = 'Copy'), 1500);
+  });
+  pre.appendChild(b);
+});
+
+// Newest release from GitHub. All releases are prereleases, so /releases/latest 404s:
+// take the newest non-draft from the list. Without network the static Beta 2 info stays.
+(async () => {
+  try {
+    const r = await fetch('https://api.github.com/repos/Sbase25/android_device_samsung_a52xq/releases?per_page=10', {headers: {Accept: 'application/vnd.github+json'}});
+    if (!r.ok) return;
+    const rel = (await r.json()).filter((x) => !x.draft).sort((a, b) => b.published_at.localeCompare(a.published_at))[0];
+    if (!rel) return;
+    const assets = (rel.assets || []).filter((a) => /\.(zip|img)$/.test(a.name) && /^https:\/\/github\.com\//.test(a.browser_download_url));
+    const zip = assets.find((a) => a.name.endsWith('.zip'));
+    if (!zip) return;
+    const name = (rel.name || rel.tag_name).trim();
+    const short = (name.match(/(Beta|RC|Alpha|Stable)\s*\d*/i) || [name])[0];
+    document.getElementById('hero-dl').href = rel.html_url;
+    document.getElementById('hero-dl-text').textContent = 'Download ' + short;
+    document.getElementById('hero-status').textContent = short;
+    document.getElementById('hero-date').textContent = (rel.published_at || '').slice(0, 10);
+    document.getElementById('dl-title').textContent = name;
+    document.querySelectorAll('.dl-cmd').forEach((c) => (c.textContent = 'adb sideload ' + zip.name));
+    const sha = {};
+    for (const m of (rel.body || '').matchAll(/([0-9a-f]{64})\s+(\S+)/g)) sha[m[2]] = m[1];
+    const list = document.getElementById('dl-files');
+    list.replaceChildren();
+    for (const a of assets) {
+      const isZip = a.name.endsWith('.zip');
+      const li = document.createElement('li');
+      const n = document.createElement('span'); n.className = 'name'; n.textContent = a.name;
+      const k = document.createElement('span'); k.className = 'kind';
+      k.textContent = (isZip ? 'ROM' : 'LineageOS Recovery') + ' · ' + Math.round(a.size / 1048576) + ' MB';
+      n.append(k); li.append(n);
+      if (sha[a.name]) { const h = document.createElement('span'); h.className = 'sha'; h.textContent = 'SHA-256 ' + sha[a.name]; li.append(h); }
+      const btn = document.createElement('a'); btn.className = 'btn' + (isZip ? ' primary' : ''); btn.href = a.browser_download_url; btn.textContent = 'Download';
+      li.append(btn); list.append(li);
+    }
+  } catch (e) { /* keep the static content */ }
+})();
+</script>
+</body>
+</html>
