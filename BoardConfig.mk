@@ -11,8 +11,7 @@ include device/samsung/sm7225-common/BoardConfigCommon.mk
 TARGET_KERNEL_CONFIG        += \
     vendor/samsung/a52xq.config \
     vendor/samsung/overgrowth-ebpf.config \
-    vendor/samsung/overgrowth-a17.config \
-    vendor/samsung/overgrowth-ksu.config
+    vendor/samsung/overgrowth-a17.config
 TARGET_KERNEL_ADDITIONAL_FLAGS += PROJECT_NAME=a52xq KCFLAGS=-Wno-error
 BOARD_NAME                  := lito
 
