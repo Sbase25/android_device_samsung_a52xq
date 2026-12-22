@@ -24,7 +24,7 @@ The vendor blobs come from the SM-A526B stock firmware, see `extract-files.py` i
 Small changes in projects without a fork. Apply them from the root of the source tree:
 
 ```bash
-for p in build/soong cts development packages/modules/Nfc system/core system/zygote; do
+for p in build/soong cts development packages/apps/Aperture packages/modules/Nfc system/core system/zygote; do
     git -C "$p" apply "$PWD/device/samsung/a52xq/patches/$(echo "$p" | tr / _).patch"
 done
 ```

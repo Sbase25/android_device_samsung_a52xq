@@ -1,0 +1,172 @@
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 639a85e..b35ef1f 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -31,6 +31,30 @@
+         <package android:name="com.google.android.googlequicksearchbox" />
+         <package android:name="org.lineageos.aperture.auto_generated_rro_product__" />
+         <package android:name="org.lineageos.aperture.auto_generated_rro_vendor__" />
++        <intent>
++            <action android:name="android.intent.action.VIEW" />
++            <data
++                android:mimeType="image/*"
++                android:scheme="content" />
++        </intent>
++        <intent>
++            <action android:name="android.intent.action.VIEW" />
++            <data
++                android:mimeType="video/*"
++                android:scheme="content" />
++        </intent>
++        <intent>
++            <action android:name="android.provider.action.REVIEW_SECURE" />
++            <data
++                android:mimeType="image/*"
++                android:scheme="content" />
++        </intent>
++        <intent>
++            <action android:name="android.provider.action.REVIEW_SECURE" />
++            <data
++                android:mimeType="video/*"
++                android:scheme="content" />
++        </intent>
+     </queries>
+ 
+     <application
+diff --git a/app/src/main/java/org/lineageos/aperture/CameraActivity.kt b/app/src/main/java/org/lineageos/aperture/CameraActivity.kt
+index 5d3c6fa..9668b5d 100644
+--- a/app/src/main/java/org/lineageos/aperture/CameraActivity.kt
++++ b/app/src/main/java/org/lineageos/aperture/CameraActivity.kt
+@@ -10,6 +10,8 @@ import android.app.KeyguardManager
+ import android.content.ClipData
+ import android.content.Intent
+ import android.content.pm.ActivityInfo
++import android.content.pm.ApplicationInfo
++import android.content.pm.PackageManager
+ import android.graphics.BitmapFactory
+ import android.graphics.Color
+ import android.graphics.Rect
+@@ -147,7 +149,7 @@ import androidx.camera.core.CameraState as CameraXCameraState
+ @androidx.annotation.OptIn(ExperimentalCamera2Interop::class, ExperimentalZeroShutterLag::class)
+ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
+     // View models
+-    private val viewModel by viewModels<CameraViewModel>()
++    protected val viewModel by viewModels<CameraViewModel>()
+ 
+     // Views
+     private val aspectRatioButton by lazy { findViewById<Button>(R.id.aspectRatioButton) }
+@@ -1770,6 +1772,7 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
+                                 }
+                             }
+                         }
++                        `package` = findSecureReviewPackage(this)
+                     }
+                     runCatching {
+                         startActivity(intent)
+@@ -1810,6 +1813,30 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
+         }
+     }
+ 
++    /**
++     * With multiple galleries and no default one the system asks which app to use, but it can't do
++     * that on top of the lockscreen: the user would have to unlock the device first.
++     * Prefer the default viewer, then a preinstalled app.
++     */
++    private fun findSecureReviewPackage(intent: Intent): String? {
++        val galleries = packageManager.queryIntentActivities(
++            intent, PackageManager.MATCH_DEFAULT_ONLY
++        ).map { it.activityInfo }
++
++        return listOf(
++            intent,
++            Intent(Intent.ACTION_VIEW, intent.data),
++        ).firstNotNullOfOrNull {
++            val default = packageManager.resolveActivity(
++                it, PackageManager.MATCH_DEFAULT_ONLY
++            )?.activityInfo?.packageName
++
++            default?.takeIf { galleries.any { gallery -> gallery.packageName == default } }
++        } ?: galleries.maxByOrNull {
++            it.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM
++        }?.packageName
++    }
++
+     private fun openCapturePreview(uri: Uri, mediaType: MediaType) {
+         runOnUiThread {
+             capturePreviewLayout.updateSource(uri, mediaType)
+@@ -1955,6 +1982,14 @@ open class CameraActivity : AppCompatActivity(R.layout.activity_camera) {
+         }
+     }
+ 
++    /**
++     * Forget the media captured while in a secure lockscreen state and stop showing the last one.
++     */
++    protected fun clearSecureMedias() {
++        secureMediaUris.clear()
++        updateGalleryButton(null, true)
++    }
++
+     private fun handleHardwareKeyDown(
+         keyCode: Int, event: KeyEvent?
+     ) = HardwareKey.match(keyCode)?.let { (hardwareKey, tempIncrease) ->
+diff --git a/app/src/main/java/org/lineageos/aperture/SecureCameraActivity.kt b/app/src/main/java/org/lineageos/aperture/SecureCameraActivity.kt
+index 60d4f45..e9c53ed 100644
+--- a/app/src/main/java/org/lineageos/aperture/SecureCameraActivity.kt
++++ b/app/src/main/java/org/lineageos/aperture/SecureCameraActivity.kt
+@@ -5,7 +5,55 @@
+ 
+ package org.lineageos.aperture
+ 
++import android.content.Intent
++import android.content.IntentFilter
++import android.os.Bundle
++import android.os.PowerManager
++import androidx.lifecycle.lifecycleScope
++import kotlinx.coroutines.flow.collectLatest
++import kotlinx.coroutines.flow.filterNotNull
++import kotlinx.coroutines.flow.first
++import kotlinx.coroutines.launch
++import org.lineageos.aperture.ext.broadcastReceiverFlow
++import org.lineageos.aperture.models.CameraState
++
+ // Use a different activity for secure camera only. So it can have a different
+ // task affinity from others. This makes sure non-secure camera activity is not
+ // started in secure lock screen.
+-class SecureCameraActivity : CameraActivity()
++class SecureCameraActivity : CameraActivity() {
++    // System services
++    private val powerManager by lazy { getSystemService(PowerManager::class.java) }
++
++    override fun onCreate(savedInstanceState: Bundle?) {
++        super.onCreate(savedInstanceState)
++
++        // The next one to turn on the screen may be someone else, who shouldn't be able to see
++        // what was captured before without unlocking the device
++        lifecycleScope.launch {
++            broadcastReceiverFlow(
++                IntentFilter(Intent.ACTION_SCREEN_OFF)
++            ).filterNotNull().collectLatest {
++                clearSecureMedias()
++
++                // The broadcast is delivered late if the app was frozen, the camera may already
++                // be in use again by then. A gallery opened from here is part of the same task
++                // and is closed as well.
++                if (!powerManager.isInteractive) {
++                    // Closing the camera aborts a photo or video which is still being captured
++                    viewModel.cameraState.first {
++                        it == CameraState.IDLE || it == CameraState.COUNTDOWN
++                    }
++
++                    finishAndRemoveTask()
++                }
++            }
++        }
++    }
++
++    override fun onNewIntent(intent: Intent) {
++        super.onNewIntent(intent)
++
++        // Launched from the lockscreen again
++        clearSecureMedias()
++    }
++}
