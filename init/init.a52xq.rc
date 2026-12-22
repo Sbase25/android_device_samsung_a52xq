@@ -167,3 +167,15 @@ service remosaic_daemon /vendor/bin/remosaic_daemon
     class core
     user camera
     group camera
+
+# 64 MP switch (Quick Settings tile). The IMX682 remosaics in the sensor, so
+# forcing its full size mode 0 gives real 64 MP pictures. CamX only reads
+# /vendor/etc/camera/camxoverridesettings.txt, and only when the camera
+# provider starts, so mount the 64 MP settings over the empty file.
+on property:persist.sys.camera.64mp=1
+    mount none /vendor/etc/camera/camxoverridesettings_64mp.txt /vendor/etc/camera/camxoverridesettings.txt bind
+    restart vendor.camera.provider
+
+on property:persist.sys.camera.64mp=0
+    umount /vendor/etc/camera/camxoverridesettings.txt
+    restart vendor.camera.provider

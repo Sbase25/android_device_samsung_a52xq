@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="tile_label">64 MP camera</string>
+    <string name="tile_on">64 MP photos, 15 fps</string>
+    <string name="tile_off">16 MP, normal</string>
+</resources>

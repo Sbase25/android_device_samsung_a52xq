@@ -47,3 +47,21 @@ PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 $(call soong_config_set,samsungUdfpsVars,udfps_zorder,0x20000000u)
 $(call soong_config_set,surfaceflinger,udfps_lib,//hardware/samsung/fingerprint:libudfps_extension.samsung)
 $(call soong_config_set,qtidisplay,udfps,true)
+
+# OTA updates (Settings > System > Updater)
+PRODUCT_SYSTEM_EXT_PROPERTIES += \
+    lineage.updater.uri=https://raw.githubusercontent.com/Sbase25/android_device_samsung_a52xq/ota/a52xq.json
+
+# Camera: expose the GC5035 macro sensor, hidden camera ID 54 (as on a52q)
+$(call soong_config_set,samsungCameraVars,extra_ids,54)
+
+# Camera: Quick Settings switch between 16 MP binning and the full 64 MP sensor mode
+PRODUCT_PACKAGES += \
+    A52Camera64Tile
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/camera/camxoverridesettings.txt:$(TARGET_COPY_OUT_VENDOR)/etc/camera/camxoverridesettings.txt \
+    $(LOCAL_PATH)/configs/camera/camxoverridesettings_64mp.txt:$(TARGET_COPY_OUT_VENDOR)/etc/camera/camxoverridesettings_64mp.txt
+
+# Preserve the shared 91-byte list and opt in only the UniCam application.
+PRODUCT_SYSTEM_PROPERTIES += vendor.camera.aux.packagelist.extra=app.unicam

@@ -27,6 +27,7 @@ vendor/firmware/crnv21.bin
 
 # Camera
 vendor/lib64/hw/com.qti.chi.override.so
+vendor/lib64/libcamerapostproc.so
 vendor/lib64/com.qti.feature2.anchorsync.so
 vendor/lib64/com.qti.feature2.demux.so
 vendor/lib64/com.qti.feature2.frameselect.so

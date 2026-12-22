@@ -1,0 +1,1 @@
+overrideForceSensorMode=0
