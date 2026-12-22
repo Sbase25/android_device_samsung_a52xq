@@ -50,7 +50,7 @@ $(call soong_config_set,qtidisplay,udfps,true)
 
 # OTA updates (Settings > System > Updater)
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
-    lineage.updater.uri=https://raw.githubusercontent.com/Sbase25/android_device_samsung_a52xq/ota/a52xq.json
+    lineage.updater.uri=https://raw.githubusercontent.com/Sbase25/android_device_samsung_a52xq/ota/a52xq-release.json
 
 # Camera: expose the GC5035 macro sensor, hidden camera ID 54 (as on a52q)
 $(call soong_config_set,samsungCameraVars,extra_ids,54)
