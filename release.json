@@ -1,14 +1,14 @@
 [
   {
-    "datetime": 1797942803,
+    "datetime": 1797980227,
     "files": [
       {
-        "filename": "lineage-24.0-a52xq-beta3.zip",
+        "filename": "lineage-24.0-a52xq-beta3.1.zip",
         "os_patch_level": "2026-12-01",
         "os_sdk_level": 37,
-        "sha256": "d1d0f74d6a536317a9f6365eb84f5d82abf024dd1bdb73109386b4c5c8996487",
-        "size": 1309829082,
-        "url": "https://github.com/Sbase25/android_device_samsung_a52xq/releases/download/LOS24-beta3/lineage-24.0-a52xq-beta3.zip"
+        "sha256": "a0f639b54f6800ec9057f3f294e2cba34644f94b3adcdf5b080dd32e840dce85",
+        "size": 1309685474,
+        "url": "https://github.com/Sbase25/android_device_samsung_a52xq/releases/download/LOS24-beta3.1/lineage-24.0-a52xq-beta3.1.zip"
       }
     ],
     "type": "unofficial",
