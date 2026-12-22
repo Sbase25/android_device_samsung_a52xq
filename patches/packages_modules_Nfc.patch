@@ -1,0 +1,45 @@
+diff --git a/NfcNci/Android.bp b/NfcNci/Android.bp
+index 6e80140..9143302 100644
+--- a/NfcNci/Android.bp
++++ b/NfcNci/Android.bp
+@@ -47,7 +47,6 @@ java_defaults {
+         "nfc-event-log-proto",
+         "com.android.nfc.flags-aconfig-java",
+         "com.android.permission.flags-aconfig-java-export",
+-        "display_flags_lib-export",
+     ],
+     flags_packages: [
+         "com.android.nfc.flags-aconfig",
+diff --git a/NfcNci/src/com/android/nfc/ScreenStateHelper.java b/NfcNci/src/com/android/nfc/ScreenStateHelper.java
+index e5f3251..1de000a 100644
+--- a/NfcNci/src/com/android/nfc/ScreenStateHelper.java
++++ b/NfcNci/src/com/android/nfc/ScreenStateHelper.java
+@@ -7,7 +7,6 @@ import android.view.Display;
+ 
+ import androidx.annotation.VisibleForTesting;
+ 
+-import com.android.server.display.feature.flags.Flags;
+ 
+ /**
+  * Helper class for determining the current screen state for NFC activities.
+@@ -39,7 +38,7 @@ public class ScreenStateHelper {
+     private boolean isDisplayOn() {
+         Display display = mDisplayManager.getDisplay(Display.DEFAULT_DISPLAY);
+         Display displayBuiltIn = null;
+-        if (Flags.displayCategoryBuiltIn()) {
++        if (false) {
+             Display[] displaysBuiltIn =
+                     mDisplayManager.getDisplays(DisplayManager.DISPLAY_CATEGORY_BUILT_IN_DISPLAYS);
+             if (displaysBuiltIn.length > 0) {
+diff --git a/NfcNci/tests/unit/Android.bp b/NfcNci/tests/unit/Android.bp
+index 1066d1b..6bdba3e 100644
+--- a/NfcNci/tests/unit/Android.bp
++++ b/NfcNci/tests/unit/Android.bp
+@@ -48,7 +48,6 @@ android_test {
+         "com.android.nfc.module.flags-aconfig-exported-java",
+         "com.android.nfc.module.flags-aconfig-non-exported-java",
+         "com.android.permission.flags-aconfig-java-export",
+-        "display_flags_lib-export",
+     ],
+ 
+     jni_libs: [

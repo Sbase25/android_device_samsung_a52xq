@@ -1,0 +1,54 @@
+diff --git a/init/builtins.cpp b/init/builtins.cpp
+index 2e4a3b4..28d56e0 100644
+--- a/init/builtins.cpp
++++ b/init/builtins.cpp
+@@ -150,7 +150,7 @@ static constexpr std::chrono::nanoseconds kCommandRetryTimeout = 5s;
+ static Result<void> reboot_into_recovery(const std::vector<std::string>& options) {
+     LOG(ERROR) << "Rebooting into recovery";
+     std::string err;
+-    if (!IsMicrodroid() && !write_bootloader_message(options, &err)) {
++    LOG(ERROR) << "OGNOBCB: recovery args dropped (no wipe)"; if (false && !IsMicrodroid() && !write_bootloader_message(options, &err)) {
+         return Error() << "Failed to set bootloader message: " << err;
+     }
+     trigger_shutdown("reboot,recovery");
+diff --git a/init/reboot_utils.cpp b/init/reboot_utils.cpp
+index 5c402fe..924351d 100644
+--- a/init/reboot_utils.cpp
++++ b/init/reboot_utils.cpp
+@@ -38,7 +38,7 @@
+ namespace android {
+ namespace init {
+ 
+-[[clang::no_destroy]] static std::string init_fatal_reboot_target = "bootloader";
++[[clang::no_destroy]] static std::string init_fatal_reboot_target = "recovery";  // OGFATAL
+ static bool init_fatal_panic = false;
+ 
+ // this needs to read the /proc/* files directly because it is called before
+diff --git a/rootdir/init.rc b/rootdir/init.rc
+index 56024b9..400afda 100644
+--- a/rootdir/init.rc
++++ b/rootdir/init.rc
+@@ -1362,3 +1362,23 @@ on property:sys.snapshotctl.map=requested
+ on property:sys.snapshotctl.unmap=requested
+     exec - root root system -- /system/bin/snapshotctl unmap
+     setprop sys.snapshotctl.unmap "finished"
++
++# Beta 1 and Beta 2 trusted a development adb key, forced adb on at every boot
++# and kept a full logcat in /cache. Undo that once. After this the user decides.
++on boot && property:persist.sys.overgrowth.dev_cleanup=
++    rm /data/misc/adb/adb_keys
++    rm /data/misc/adb/adb_temp_keys.xml
++    rm /cache/oglog.txt
++    rm /cache/oglog.txt.1
++    rm /cache/oglog.txt.2
++    rm /cache/oglog.txt.3
++    setprop persist.sys.usb.config none
++    setprop persist.sys.overgrowth.dev_cleanup 1
++
++# OGNORESCUE: never let RescueParty write a wipe command to misc (it bricks TWRP)
++on early-init
++    setprop persist.sys.disable_rescue true
++on post-fs-data
++    setprop persist.sys.disable_rescue true
++on boot
++    setprop persist.sys.disable_rescue true

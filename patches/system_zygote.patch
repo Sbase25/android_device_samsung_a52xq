@@ -1,0 +1,15 @@
+diff --git a/zygote/src/child_process.rs b/zygote/src/child_process.rs
+index f6ec741..4693e42 100644
+--- a/zygote/src/child_process.rs
++++ b/zygote/src/child_process.rs
+@@ -83,7 +83,9 @@ pub(crate) fn re_initialize(
+     if let Some(cap_bound) = spawn_params.cap_bound {
+         for flag in cap_bound.complement().iter() {
+             let cap = Capability::try_from(flag.bits().trailing_zeros()).unwrap();
+-            if cap::cap_within_bound(cap).expect("Failed to check capability bound") {
++            // Older kernels (e.g. 4.19, cap_last_cap = 39) reject capabilities
++            // they do not know with EINVAL. Those are not in the bounding set.
++            if cap::cap_within_bound(cap).unwrap_or(false) {
+                 cap::cap_drop_bound(cap).expect("Failed to drop capability bound");
+             }
+         }

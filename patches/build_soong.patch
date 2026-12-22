@@ -1,0 +1,15 @@
+diff --git a/java/ravenwood.go b/java/ravenwood.go
+index d07c5bf..61ffdf2 100644
+--- a/java/ravenwood.go
++++ b/java/ravenwood.go
+@@ -232,6 +232,10 @@ func (r *ravenwoodTest) GenerateAndroidBuildActions(ctx android.ModuleContext) {
+ 	// All JNI libraries included in the runtime
+ 	var runtimeJniModuleNames map[string]bool
+ 
++	// OVERGROWTH missing-deps guard
++	if len(ctx.GetDirectDepsProxyWithTag(ravenwoodUtilsTag)) == 0 || len(ctx.GetDirectDepsProxyWithTag(ravenwoodRuntimeTag)) == 0 {
++		return
++	}
+ 	utils := ctx.GetDirectDepsProxyWithTag(ravenwoodUtilsTag)[0]
+ 	for _, installFile := range android.GetInstallFiles(
+ 		ctx, utils).InstallFiles {

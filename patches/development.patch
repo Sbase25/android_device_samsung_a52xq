@@ -1,0 +1,4 @@
+diff --git a/samples/VirtualDeviceManager/Android.bp b/samples/VirtualDeviceManager/Android.bp.disabled
+similarity index 100%
+rename from samples/VirtualDeviceManager/Android.bp
+rename to samples/VirtualDeviceManager/Android.bp.disabled

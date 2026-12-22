@@ -1,0 +1,48 @@
+diff --git a/tests/tests/media/projection/Android.bp b/tests/tests/media/projection/Android.bp
+index 445c44ab..443d9ddf 100644
+--- a/tests/tests/media/projection/Android.bp
++++ b/tests/tests/media/projection/Android.bp
+@@ -13,7 +13,6 @@
+ // limitations under the License.
+ 
+ package {
+-    default_team: "trendy_team_media_projection",
+     // See: http://go/android-license-faq
+     default_applicable_licenses: [
+         "Android-Apache-2.0",
+diff --git a/tests/tests/media/projection/helper/Android.bp b/tests/tests/media/projection/helper/Android.bp
+index 5f1b845a..61065b72 100644
+--- a/tests/tests/media/projection/helper/Android.bp
++++ b/tests/tests/media/projection/helper/Android.bp
+@@ -13,7 +13,6 @@
+ // limitations under the License.
+ 
+ package {
+-    default_team: "trendy_team_media_projection",
+     // See: http://go/android-license-faq
+     default_applicable_licenses: [
+         "Android-Apache-2.0",
+diff --git a/tests/tests/media/projection/sdk33/Android.bp b/tests/tests/media/projection/sdk33/Android.bp
+index 96d2c3a4..019d7037 100644
+--- a/tests/tests/media/projection/sdk33/Android.bp
++++ b/tests/tests/media/projection/sdk33/Android.bp
+@@ -13,7 +13,6 @@
+ // limitations under the License.
+ 
+ package {
+-    default_team: "trendy_team_media_projection",
+     // See: http://go/android-license-faq
+     default_applicable_licenses: [
+         "Android-Apache-2.0",
+diff --git a/tests/tests/media/projection/sdk34/Android.bp b/tests/tests/media/projection/sdk34/Android.bp
+index fc5d8c56..0f0b885f 100644
+--- a/tests/tests/media/projection/sdk34/Android.bp
++++ b/tests/tests/media/projection/sdk34/Android.bp
+@@ -13,7 +13,6 @@
+ // limitations under the License.
+ 
+ package {
+-    default_team: "trendy_team_media_projection",
+     // See: http://go/android-license-faq
+     default_applicable_licenses: [
+         "Android-Apache-2.0",
