@@ -32,16 +32,16 @@
       <h1>LineageOS <em>24.0</em></h1>
       <p class="dev">An unofficial <b>Android 17</b> build for the Samsung <span class="nw">Galaxy A52 5G</span>, on the Overgrowth kernel.</p>
       <div class="cta">
-        <a class="btn primary" id="hero-dl" href="https://github.com/Sbase25/android_device_samsung_a52xq/releases/tag/LOS24-beta3">
+        <a class="btn primary" id="hero-dl" href="https://github.com/Sbase25/android_device_samsung_a52xq/releases/tag/LOS24-beta3.1">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          <span id="hero-dl-text">Download Beta 3</span>
+          <span id="hero-dl-text">Download Beta 3.1</span>
         </a>
         <a class="btn" href="#install">How to install</a>
       </div>
     </div>
     <dl class="specs">
-      <dt>Status</dt><dd><span class="beta" id="hero-status">Beta 3</span></dd>
-      <dt>Released</dt><dd id="hero-date">2026-12-22</dd>
+      <dt>Status</dt><dd><span class="beta" id="hero-status">Beta 3.1</span></dd>
+      <dt>Released</dt><dd id="hero-date">2026-12-23</dd>
       <dt>Device</dt><dd>SM-A526B · a52xq</dd>
       <dt>Chipset</dt><dd>Snapdragon 750G (SM7225)</dd>
       <dt>Kernel</dt><dd>Linux 4.19 Overgrowth</dd>
@@ -111,7 +111,7 @@
         <li><h3>Back up</h3><p>This wipes internal storage. The SD card is left alone.</p></li>
         <li><h3>Flash LineageOS Recovery</h3><p>Put the phone in download mode and flash <code>recovery.img</code> with the <a href="https://download.lineageos.org/flash/odin">LineageOS web flasher (Odin)</a> in Chrome or Edge. Or use TWRP: Install › Install Image › Recovery. Then boot into recovery.</p></li>
         <li><h3>Format data</h3><p>Factory reset › Format data / factory reset. Stock data is encrypted, so this step is required.</p></li>
-        <li><h3>Sideload the ROM</h3><p>Apply update › Apply from ADB, then flash the zip with the <a href="https://download.lineageos.org/flash/adb">LineageOS web flasher (ADB)</a>, or run:</p><pre><code class="dl-cmd">adb sideload lineage-24.0-a52xq-beta3.zip</code></pre></li>
+        <li><h3>Sideload the ROM</h3><p>Apply update › Apply from ADB, then flash the zip with the <a href="https://download.lineageos.org/flash/adb">LineageOS web flasher (ADB)</a>, or run:</p><pre><code class="dl-cmd">adb sideload lineage-24.0-a52xq-beta3.1.zip</code></pre></li>
         <li><h3>GApps, if you want them</h3><p>Apply from ADB again and sideload MindTheGapps 17.0.0 arm64. Answer Yes to "Signature verification failed".</p><pre><code>adb sideload MindTheGapps-17.0.0-arm64-20261127_104311.zip</code></pre></li>
         <li><h3>Reboot</h3><p>Reboot to system. The first boot takes a few minutes.</p></li>
       </ol>
@@ -121,7 +121,7 @@
       <ol class="steps">
         <li><h3>Open the updater</h3><p>Settings › System › Updater. New builds show up there on their own.</p></li>
         <li><h3>Download and install</h3><p>Tap Download, then Install. The phone reboots into recovery and back. GApps are kept.</p></li>
-        <li><h3>No update shown?</h3><p>On Beta 2, download <code>lineage-24.0-a52xq-beta3-from-beta2.zip</code> to your phone and choose Install local update in the updater.</p></li>
+        <li><h3>No update shown?</h3><p>On Beta 2, download <code>lineage-24.0-a52xq-beta3.1-from-beta2.zip</code> to your phone and choose Install local update in the updater.</p></li>
         <li><h3>Rooted?</h3><p>Patch the new <code>boot.img</code> with Magisk again.</p></li>
       </ol>
       <p class="note info">OTA needs LineageOS Recovery. Beta 3 has new signing keys, so Beta 2 gets its own update file. Do not format data. The update turns USB debugging off once. Turn it on again if you use it.</p>
@@ -138,28 +138,28 @@
 
 <section id="download">
   <div class="wrap">
-    <h2 id="dl-title">LineageOS 24.0 a52xq Beta 3</h2>
+    <h2 id="dl-title">LineageOS 24.0 a52xq Beta 3.1</h2>
     <p class="lead">Files are on GitHub Releases. Check the SHA-256 before you flash.</p>
     <ul class="files" id="dl-files">
       <li>
-        <span class="name">lineage-24.0-a52xq-beta3.zip<span class="kind">ROM, clean install</span></span>
-        <span class="sha">SHA-256 d1d0f74d6a536317a9f6365eb84f5d82abf024dd1bdb73109386b4c5c8996487</span>
-        <a class="btn primary" href="https://github.com/Sbase25/android_device_samsung_a52xq/releases/download/LOS24-beta3/lineage-24.0-a52xq-beta3.zip">Download</a>
+        <span class="name">lineage-24.0-a52xq-beta3.1.zip<span class="kind">ROM, clean install</span></span>
+        <span class="sha">SHA-256 a0f639b54f6800ec9057f3f294e2cba34644f94b3adcdf5b080dd32e840dce85</span>
+        <a class="btn primary" href="https://github.com/Sbase25/android_device_samsung_a52xq/releases/download/LOS24-beta3.1/lineage-24.0-a52xq-beta3.1.zip">Download</a>
       </li>
       <li>
-        <span class="name">lineage-24.0-a52xq-beta3-from-beta2.zip<span class="kind">ROM, update from Beta 2</span></span>
-        <span class="sha">SHA-256 19538dd2bfde5498dc7cf1be62f56a60ba97031aaf06b7621f79e1d5bd7a86af</span>
-        <a class="btn primary" href="https://github.com/Sbase25/android_device_samsung_a52xq/releases/download/LOS24-beta3/lineage-24.0-a52xq-beta3-from-beta2.zip">Download</a>
+        <span class="name">lineage-24.0-a52xq-beta3.1-from-beta2.zip<span class="kind">ROM, update from Beta 2</span></span>
+        <span class="sha">SHA-256 56d91b1e3908ff350746d3466de8601c05e88af7618e6e6a6b9b6589bf46678d</span>
+        <a class="btn primary" href="https://github.com/Sbase25/android_device_samsung_a52xq/releases/download/LOS24-beta3.1/lineage-24.0-a52xq-beta3.1-from-beta2.zip">Download</a>
       </li>
       <li>
         <span class="name">recovery.img<span class="kind">LineageOS Recovery</span></span>
-        <span class="sha">SHA-256 2f4fe1e38e46e89800381195656c47f4063bdb2b4d97e180eb3ea53adf699c8c</span>
-        <a class="btn" href="https://github.com/Sbase25/android_device_samsung_a52xq/releases/download/LOS24-beta3/recovery.img">Download</a>
+        <span class="sha">SHA-256 ee26446334b508fd861f6f57b5d84bca806f536cab0682d5e88a4598716514b5</span>
+        <a class="btn" href="https://github.com/Sbase25/android_device_samsung_a52xq/releases/download/LOS24-beta3.1/recovery.img">Download</a>
       </li>
       <li>
         <span class="name">boot.img<span class="kind">Boot image, only for Magisk</span></span>
         <span class="sha">SHA-256 9b35c0dae076aad314738ead3a70dc0bfa58ad13cf524f93d15ddb140b92ecd6</span>
-        <a class="btn" href="https://github.com/Sbase25/android_device_samsung_a52xq/releases/download/LOS24-beta3/boot.img">Download</a>
+        <a class="btn" href="https://github.com/Sbase25/android_device_samsung_a52xq/releases/download/LOS24-beta3.1/boot.img">Download</a>
       </li>
     </ul>
     <p class="older">Questions and bug reports go in the <a href="https://xdaforums.com/t/rom-unofficial-17-a52xq-lineageos-24-0-for-galaxy-a52-5g-sm-a526b-overgrowth-kernel-beta.4812129/">XDA thread</a>.</p>
@@ -223,7 +223,7 @@ document.querySelectorAll('pre').forEach((pre) => {
 });
 
 // Newest release from GitHub. All releases are prereleases, so /releases/latest 404s:
-// take the newest non-draft from the list. Without network the static Beta 3 info stays.
+// take the newest non-draft from the list. Without network the static Beta 3.1 info stays.
 (async () => {
   try {
     const r = await fetch('https://api.github.com/repos/Sbase25/android_device_samsung_a52xq/releases?per_page=10', {headers: {Accept: 'application/vnd.github+json'}});
@@ -238,7 +238,7 @@ document.querySelectorAll('pre').forEach((pre) => {
     const zip = assets.find((a) => kind(a)[1] === 0);
     if (!zip) return;
     const name = (rel.name || rel.tag_name).trim();
-    const short = (name.match(/(Beta|RC|Alpha|Stable)\s*\d*/i) || [name])[0];
+    const short = (name.match(/(Beta|RC|Alpha|Stable)\s*[\d.]*/i) || [name])[0];
     document.getElementById('hero-dl').href = rel.html_url;
     document.getElementById('hero-dl-text').textContent = 'Download ' + short;
     document.getElementById('hero-status').textContent = short;
